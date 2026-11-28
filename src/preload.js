@@ -40,5 +40,6 @@ contextBridge.exposeInMainWorld('api', {
   winIsMax: () => ipcRenderer.invoke('win:is-max'),
   onWinState: (cb) => on('win:state', cb),
   onBarState: (cb) => on('bar:state', cb),
+  platform: process.platform,
   pathOf: (file) => webUtils.getPathForFile(file),
 });

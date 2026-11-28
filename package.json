@@ -10,7 +10,8 @@
     "start": "electron .",
     "icons": "electron tools/make-icons.js",
     "installer": "node installer/build.js",
-    "dist:nsis": "electron-builder --win nsis"
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage deb"
   },
   "dependencies": {
     "music-metadata": "^12.3.0",
@@ -59,6 +60,26 @@
     "electronLanguages": [
       "en-US",
       "ru"
-    ]
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "RedArtem39 <RedArtem39@users.noreply.github.com>",
+      "synopsis": "Offline music player in Material 3 Expressive style",
+      "artifactName": "Resonance-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0 | libgtk-3-0t64",
+        "libnss3",
+        "libasound2 | libasound2t64",
+        "libgbm1",
+        "libxss1"
+      ]
+    }
   }
 }

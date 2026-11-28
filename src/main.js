@@ -23,14 +23,16 @@ const COVER_EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
 const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const UA = 'Resonance/0.2 (offline music player)';
 
-app.setAppUserModelId('io.github.redartem39.resonance'); // same id as the installer's shortcuts, so the taskbar groups them
+if (process.platform === 'win32') app.setAppUserModelId('io.github.redartem39.resonance'); // same id as the installer's shortcuts, so the taskbar groups them
 
 let mmPromise;
 const mm = () => (mmPromise ??= import('music-metadata'));
 const mediaUrl = (f) => `rmedia://f/${encodeURIComponent(f)}`;
 const downloadDir = () => path.join(app.getPath('music'), 'Resonance');
 const binDir = () => path.join(app.getPath('userData'), 'bin');
-const ytdlpPath = () => path.join(binDir(), 'yt-dlp.exe');
+// yt-dlp ships a standalone binary per OS
+const YTDLP_ASSET = { win32: 'yt-dlp.exe', linux: 'yt-dlp_linux', darwin: 'yt-dlp_macos' }[process.platform] || 'yt-dlp';
+const ytdlpPath = () => path.join(binDir(), process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -64,7 +66,8 @@ function createWindow() {
   // the window by it), hide shortly after the pointer leaves.
   const BAR_H = 35;
   let barOn = false, away = 0;
-  const poll = setInterval(() => {
+  // Windows only: on Linux (Wayland) the OS cursor / window position is not reliable, so the page watches the pointer itself (app.js).
+  const poll = process.platform !== 'win32' ? null : setInterval(() => {
     if (win.isDestroyed()) return clearInterval(poll);
     if (!win.isVisible() || win.isMinimized()) return;
     const p = screen.getCursorScreenPoint(), b = win.getBounds();
@@ -342,11 +345,12 @@ async function ensureYtdlp(onStatus) {
   if (existsSync(ytdlpPath())) return ytdlpPath();
   onStatus?.('Скачиваю yt-dlp…');
   await fs.mkdir(binDir(), { recursive: true });
-  const res = await fetch('https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe', { redirect: 'follow' });
+  const res = await fetch(`https://github.com/yt-dlp/yt-dlp/releases/latest/download/${YTDLP_ASSET}`, { redirect: 'follow' });
   if (!res.ok) throw new Error(`yt-dlp: HTTP ${res.status}`);
   const tmp = ytdlpPath() + '.part';
   await pipeline(Readable.fromWeb(res.body), createWriteStream(tmp));
   await fs.rename(tmp, ytdlpPath());
+  if (process.platform !== 'win32') await fs.chmod(ytdlpPath(), 0o755);
   return ytdlpPath();
 }
 

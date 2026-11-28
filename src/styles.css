@@ -7,7 +7,7 @@
 :root {
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --smooth: cubic-bezier(.2, 0, 0, 1);
-  --font: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Segoe UI Variable Display', 'Segoe UI', 'Inter', 'Noto Sans', 'Ubuntu', 'Cantarell', system-ui, sans-serif;
   transition: --h .9s var(--smooth), --c .9s var(--smooth);
   color-scheme: dark;
 }

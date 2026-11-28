@@ -40,7 +40,7 @@ module.exports = function register({ app, ipcMain }) {
   // updating only makes sense for an installed copy, not for `npm start`
   const installed = app.isPackaged && path.basename(process.execPath).toLowerCase() === 'resonance.exe';
 
-  ipcMain.handle('app:info', () => ({ version: app.getVersion(), installed }));
+  ipcMain.handle('app:info', () => ({ version: app.getVersion(), installed, platform: process.platform }));
 
   ipcMain.handle('upd:check', async () => {
     const current = app.getVersion();
@@ -48,7 +48,7 @@ module.exports = function register({ app, ipcMain }) {
       const releases = await listReleases();
       const stable = releases.filter((r) => !r.prerelease);
       const latest = stable[0] || null;
-      return { ok: true, installed, current, releases, latest: latest?.version ?? null, hasUpdate: !!latest && cmp(latest.version, current) > 0 };
+      return { ok: true, installed, platform: process.platform, current, releases, latest: latest?.version ?? null, hasUpdate: !!latest && cmp(latest.version, current) > 0 };
     } catch (err) {
       return { ok: false, installed, current, error: String(err.message || err) };
     }

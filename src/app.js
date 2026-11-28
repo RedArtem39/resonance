@@ -330,7 +330,7 @@ function paintVersions() {
     const label = c > 0 ? 'Обновить' : c < 0 ? 'Откатить' : 'Переустановить';
     const firstLine = r.notes.split(/\r?\n/).find((l) => l.trim()) || '';
     const note = firstLine.replace(/[*_`#]/g, '').trim().slice(0, 90); // release notes are markdown; show them as plain text
-    return `<div class="frow"><span><b>v${esc(r.version)}${c === 0 ? ' · сейчас' : ''}${r.prerelease ? ' · пре-релиз' : ''}</b><small>${new Date(r.date).toLocaleDateString()}${note ? ' · ' + esc(note) : ''}</small></span><button class="mini" data-ver="${esc(r.version)}"${u.installed ? '' : ' disabled title="Работает только в установленном приложении"'}>${label}</button></div>`;
+    return `<div class="frow"><span><b>v${esc(r.version)}${c === 0 ? ' · сейчас' : ''}${r.prerelease ? ' · пре-релиз' : ''}</b><small>${new Date(r.date).toLocaleDateString()}${note ? ' · ' + esc(note) : ''}</small></span><button class="mini" data-ver="${esc(r.version)}"${u.installed ? '' : ` disabled title="${u.platform && u.platform !== 'win32' ? 'На Linux новую версию ставь из релиза на GitHub' : 'Работает только в установленном приложении'}"`}>${label}</button></div>`;
   }).join('');
 }
 async function checkUpdates(manual) {
@@ -709,7 +709,15 @@ addEventListener('drop', (e) => {
 });
 
 // ---------------------------------------------------------------- window header (Zen-style: hidden until the pointer touches the top edge)
-window.api.onBarState((on) => document.body.classList.toggle('bar-on', on)); // pointer tracking lives in main.js
+window.api.onBarState((on) => document.body.classList.toggle('bar-on', on)); // Windows: pointer tracking lives in main.js
+if (window.api.platform !== 'win32') { // elsewhere the page watches the pointer itself
+  let barT = 0;
+  addEventListener('mousemove', (e) => {
+    if (e.clientY <= 6) { clearTimeout(barT); document.body.classList.add('bar-on'); }
+    else if (e.clientY > 50) { clearTimeout(barT); barT = setTimeout(() => document.body.classList.remove('bar-on'), 300); }
+  });
+  document.documentElement.addEventListener('mouseleave', () => { clearTimeout(barT); barT = setTimeout(() => document.body.classList.remove('bar-on'), 600); });
+}
 $('#wMin').onclick = () => window.api.winMin();
 $('#wMax').onclick = () => window.api.winMax();
 $('#wClose').onclick = () => window.api.winClose();
