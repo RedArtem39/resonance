@@ -60,6 +60,7 @@
       </div>
       <div class="pane p-lyrics">
         <div class="lyrics" id="lyrics"></div>
+        <button class="mini ico lyfull" id="lyFull" title="Текст во всё окно" hidden><i data-i="fullscreen"></i></button>
         <button class="mini lyswap" id="lySwap" title="Подобрать другой текст" hidden>Другой текст</button>
         <div class="lypick" id="lyPick">
           <div class="lyhead"><b>Подобрать текст</b><button class="mini" id="lyClose">Закрыть</button></div>
@@ -101,6 +102,11 @@
     </div>
   </aside>
 
+  <div class="fl" id="fl">
+    <button class="mini ico fl-close" id="flClose" title="Свернуть (Esc)"><i data-i="fullscreenExit"></i></button>
+    <div class="fl-host" id="flHost"></div>
+  </div>
+
   <script src="util.js"></script>
   <script src="menu.js"></script>
   <script src="eq.js"></script>
@@ -109,5 +115,6 @@
   <script src="viz.js"></script>
   <script src="app.js"></script>
   <script src="context.js"></script>
+  <script src="fullly.js"></script>
 </body>
 </html>

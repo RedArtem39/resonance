@@ -62,6 +62,7 @@ async function loadLyrics(t) {
   const token = ++Lyr.token;
   Lyr.track = t || null;
   $('#lySwap').hidden = !t;
+  $('#lyFull').hidden = !t;
   if (!t) return lyState('music', 'Ничего не играет');
   lyBox.scrollTop = 0;
   lyBox.innerHTML = '<div class="lystate"><div class="lyload"><i></i><i></i><i></i></div><p>Ищу текст…</p></div>';
@@ -84,6 +85,7 @@ const stripBrackets = (s) => s.replace(/\s*[(\[][^)\]]*[)\]]/g, '').replace(/\s+
 let lyCands = [];
 
 function openPicker() {
+  if (typeof closeFull === 'function') closeFull(); // the picker lives in the side panel
   if (!Lyr.track) return;
   lyPick.classList.add('open');
   $('#lyQ').value = stripBrackets(Lyr.track.title);

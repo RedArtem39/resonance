@@ -145,6 +145,7 @@ function trackMenu(t, ctx = {}) {
   ];
   if (ctx.queueIndex !== undefined && ctx.queueIndex !== S.i) items.push({ label: 'Убрать из очереди', run: () => removeFromQueue(ctx.queueIndex) });
   items.push({ label: fav ? 'Убрать из избранного' : 'В избранное', run: () => toggleFavPath(t.path) }, { sep: true });
+  if (isCurrent) items.push({ label: 'Текст во всё окно', run: openFull });
   if (isCurrent) items.push({ label: 'Подобрать текст…', run: () => { $('.tab[data-tab=lyrics]').click(); openPicker(); } });
   items.push(
     { label: 'В альбом…', run: () => moveToAlbum(t) },

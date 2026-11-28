@@ -517,3 +517,17 @@ input.bal::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; bac
 #viz { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 340px; pointer-events: none; opacity: 0; transition: opacity .45s var(--smooth); z-index: 0;
   -webkit-mask-image: linear-gradient(to top, #000 42%, transparent); mask-image: linear-gradient(to top, #000 42%, transparent); }
 .now.viz-on #viz { opacity: 1; }
+
+/* ---------- full-window lyrics ---------- */
+.lyfull { position: absolute; top: 0; left: 0; z-index: 2; background: color-mix(in oklch, var(--surface-highest) 85%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lyfull[hidden] { display: none; }
+.fl { position: fixed; inset: 0; z-index: 25; background: var(--surface); opacity: 0; pointer-events: none; transform: scale(1.02); transition: opacity .35s var(--smooth), transform .45s var(--smooth); }
+body.fl-open .fl { opacity: 1; pointer-events: auto; transform: none; }
+.fl-host { position: absolute; inset: 24px max(6vw, 40px); }
+.fl .lyrics { padding: 45vh 4px; }
+.fl .lyrics.plain { padding: 60px 4px 80px; }
+.fl .ly { font-size: clamp(30px, 3.3vw, 56px); padding: 12px 20px; border-radius: 28px; }
+.fl .lyrics.plain .ly { font-size: clamp(22px, 2.2vw, 34px); }
+.fl .lystate svg { width: 80px; height: 80px; }
+.fl .lystate p { font-size: 18px; }
+.fl-close { position: absolute; top: 44px; left: 24px; z-index: 2; }

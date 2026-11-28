@@ -559,7 +559,7 @@ function frame(now) {
   const p = progress();
   drawBar(now, p);
   if (document.body.dataset.tab === 'now') drawRing(now, p);
-  if (document.body.dataset.tab === 'lyrics') tickLyrics(audio.currentTime);
+  if (document.body.dataset.tab === 'lyrics' || document.body.classList.contains('fl-open')) tickLyrics(audio.currentTime);
   if (S.view === 'eq' && !S.q) drawEqViz();
   drawViz(now);
 
