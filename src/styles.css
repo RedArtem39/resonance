@@ -531,3 +531,6 @@ body.fl-open .fl { opacity: 1; pointer-events: auto; transform: none; }
 .fl .lystate svg { width: 80px; height: 80px; }
 .fl .lystate p { font-size: 18px; }
 .fl-close { position: absolute; top: 44px; left: 24px; z-index: 2; }
+.fl .lyrics { text-align: center; }
+.fl .ly { transform-origin: center; }
+.fl .ly.gap { justify-content: center; }
