@@ -6,6 +6,7 @@
   "main": "src/boot.js",
   "author": "RedArtem39",
   "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/RedArtem39/resonance",
   "scripts": {
     "start": "electron .",
     "icons": "electron tools/make-icons.js",

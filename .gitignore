@@ -2,3 +2,4 @@ node_modules
 dist
 dist-installer
 installer/payload
+dist-linux
